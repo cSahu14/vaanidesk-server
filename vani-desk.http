@@ -1,0 +1,6 @@
+@vani_desk_HostAddress = http://localhost:5222
+
+GET {{vani_desk_HostAddress}}/api/v1/health
+Accept: application/json
+
+###
