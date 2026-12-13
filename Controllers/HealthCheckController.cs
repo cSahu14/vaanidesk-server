@@ -23,5 +23,4 @@ public class HealthCheckController : ControllerBase
     {
         return Ok(new HealthResponse("Healthy", _app.Name, _app.Version, DateTime.UtcNow));
     }
-
 }

@@ -19,10 +19,15 @@ public class RequestLoggingMiddleware
 
         sw.Start();
 
-        await _next(context);
+        try
+        {
+            await _next(context);
+        }
+        finally
+        {
+            sw.Stop();
 
-        sw.Stop();
-
-        _logger.LogInformation("[method: {Method}] [path: {Path}], [status code: {StatusCode}]: [{ElapsedMs}ms]", context.Request.Method, context.Request.Path, context.Response.StatusCode, sw.ElapsedMilliseconds);
+            _logger.LogInformation("[method: {Method}] [path: {Path}], [status code: {StatusCode}]: [{ElapsedMs}ms]", context.Request.Method, context.Request.Path, context.Response.StatusCode, sw.ElapsedMilliseconds);
+        }
     }
 }
