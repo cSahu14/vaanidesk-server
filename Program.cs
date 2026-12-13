@@ -1,3 +1,4 @@
+using vani_desk.Middlewares;
 using vani_desk.Options;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,8 @@ builder.Services.AddOpenApi();
 builder.Services.Configure<AppOption>(builder.Configuration.GetSection("App"));
 
 var app = builder.Build();
+
+app.UseMiddleware<RequestLoggingMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
