@@ -1,10 +1,11 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>vani_desk</RootNamespace>
+    <UserSecretsId>97f32db0-0a5d-4f17-b667-96a1ba97c491</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

@@ -63,6 +63,12 @@ Settings live in `appsettings.json` (and `appsettings.Development.json` for loca
 
 Secrets (API keys, connection strings) must **never** be committed. Use [user secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets) locally and environment variables in deployment.
 
+"Set your LLM API key (run in the project folder):
+
+``` 
+dotnet user-secrets set "Llm:ApiKey" "<your key>" 
+```
+
 ## Project structure
 
 ```
@@ -75,7 +81,7 @@ Program.cs     App startup: services and middleware
 
 ## Roadmap
 
-- [ ] **Milestone 0** — Project setup: health endpoint, configuration, request logging, error handling
+- [done ] **Milestone 0** — Project setup: health endpoint, configuration, request logging, error handling
 - [ ] **Milestone 1** — Agents: create and configure voice agents (stored in a database)
 - [ ] **Milestone 2** — AI providers: speech-to-text, LLM, and text-to-speech behind interfaces
 - [ ] **Milestone 3** — Call sessions and call lifecycle
