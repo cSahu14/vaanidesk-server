@@ -15,9 +15,7 @@ public class RequestLoggingMiddleware
 
     public async Task InvokeAsync(HttpContext context)
     {
-        var sw = new Stopwatch();
-
-        sw.Start();
+        var sw = Stopwatch.StartNew();
 
         try
         {
@@ -27,7 +25,10 @@ public class RequestLoggingMiddleware
         {
             sw.Stop();
 
-            _logger.LogInformation("[method: {Method}] [path: {Path}], [status code: {StatusCode}]: [{ElapsedMs}ms]", context.Request.Method, context.Request.Path, context.Response.StatusCode, sw.ElapsedMilliseconds);
+            _logger.LogInformation(
+                "{Method} {Path} → {StatusCode} in {ElapsedMs} ms (trace {TraceId})",
+                context.Request.Method, context.Request.Path, context.Response.StatusCode,
+                sw.ElapsedMilliseconds, context.TraceIdentifier);
         }
     }
 }
